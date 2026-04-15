@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_home" name="Wholesale Portal Home">
+        <t t-call="portal.portal_layout">
+            <div class="wholesale-portal">
+                <div class="container py-4">
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h1 class="fw-bold text-dark">Wholesale Portal</h1>
+                            <p class="text-muted fs-5">Welcome back, <span class="fw-medium"><t t-esc="partner.name"/></span></p>
+                        </div>
+                    </div>
+
+                    <t t-if="warning == 'select_location'">
+                        <div class="alert alert-warning d-flex align-items-center mt-3">
+                            <i class="fa fa-exclamation-triangle me-2"></i>
+                            Please select a location to continue.
+                        </div>
+                    </t>
+
+                    <div class="row g-4">
+                        <div class="col-lg-5">
+                            <div class="card portal-card location-select-card h-100">
+                                <div class="card-header d-flex align-items-center">
+                                    <i class="fa fa-map-marker me-2"></i>
+                                    <h5 class="mb-0">Select Location</h5>
+                                </div>
+                                <div class="card-body">
+                                    <t t-if="locations">
+                                        <form action="/my/location/select" method="post">
+                                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                            <div class="mb-3">
+                                                <label class="form-label fw-medium">Delivery Location</label>
+                                                <select name="location_id" class="form-select" required="1">
+                                                    <option value="">Choose a location...</option>
+                                                    <t t-foreach="locations" t-as="loc">
+                                                        <option t-att-value="loc.id" t-att-selected="loc.id == selected_location_id">
+                                                            <t t-esc="loc.name"/>
+                                                            <t t-if="loc.location_code"> (<t t-esc="loc.location_code"/>)</t>
+                                                        </option>
+                                                    </t>
+                                                </select>
+                                            </div>
+                                            <button type="submit" class="btn btn-primary w-100">
+                                                <i class="fa fa-check me-2"></i>Confirm Selection
+                                            </button>
+                                        </form>
+                                    </t>
+                                    <t t-else="">
+                                        <div class="text-center text-muted py-4">
+                                            <i class="fa fa-map-o fs-1 mb-3 d-block opacity-50"></i>
+                                            <p>No locations found.<br/><small>Please contact your administrator.</small></p>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-7">
+                            <div class="card portal-card quick-actions-card h-100">
+                                <div class="card-header d-flex align-items-center">
+                                    <i class="fa fa-bolt me-2"></i>
+                                    <h5 class="mb-0">Quick Actions</h5>
+                                </div>
+                                <div class="card-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        <a t-att-href="'/my/orders/create'" class="list-group-item list-group-item-action d-flex align-items-center py-3">
+                                            <div class="quick-action-icon me-3">
+                                                <i class="fa fa-plus"></i>
+                                            </div>
+                                            <div>
+                                                <div class="fw-medium">Create New Order</div>
+                                                <small class="text-muted">Add a new sale order quickly</small>
+                                            </div>
+                                            <i class="fa fa-chevron-right ms-auto text-muted"></i>
+                                        </a>
+                                        <a href="/my/orders" class="list-group-item list-group-item-action d-flex align-items-center py-3">
+                                            <div class="quick-action-icon me-3" style="background: var(--wp-success);">
+                                                <i class="fa fa-list"></i>
+                                            </div>
+                                            <div>
+                                                <div class="fw-medium">Order History</div>
+                                                <small class="text-muted">View and manage your orders</small>
+                                            </div>
+                                            <t t-if="draft_orders_count">
+                                                <span class="badge bg-warning text-dark ms-auto"><t t-esc="draft_orders_count"/> Draft</span>
+                                            </t>
+                                            <i class="fa fa-chevron-right ms-auto text-muted"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="create_order" name="Create Sale Order">
+        <t t-call="portal.portal_layout">
+            <div class="wholesale-portal">
+                <div class="container py-4">
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <nav aria-label="breadcrumb" class="mb-2">
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item"><a href="/my/portal">Portal</a></li>
+                                    <li class="breadcrumb-item active">Create Order</li>
+                                </ol>
+                            </nav>
+                            <h1 class="fw-bold text-dark">Create Sale Order</h1>
+                            <p class="text-muted fs-5">
+                                <i class="fa fa-map-marker text-primary me-2"></i>
+                                <span class="fw-medium"><t t-esc="location.name"/></span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <t t-if="saved">
+                        <div class="alert alert-success d-flex align-items-center mt-3">
+                            <i class="fa fa-check-circle me-2"></i>
+                            Order saved successfully! Create another one.
+                        </div>
+                    </t>
+
+                    <form id="order-form" action="/my/orders/save" method="post" class="mt-4">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <input type="hidden" name="location_id" t-att-value="location.id"/>
+                        <input type="hidden" name="order_lines" id="order_lines"/>
+
+                        <div class="card portal-card">
+                            <div class="card-header d-flex align-items-center">
+                                <i class="fa fa-info-circle me-2"></i>
+                                <h5 class="mb-0">Order Details</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-medium">Consumer Reference</label>
+                                        <input type="text" name="consumer_ref" class="form-control" placeholder="Enter reference (optional)"/>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-medium">Delivery Location</label>
+                                        <input type="text" class="form-control" t-att-value="location.name" readonly="1"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card portal-card mt-4">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center">
+                                    <i class="fa fa-shopping-cart me-2"></i>
+                                    <h5 class="mb-0">Order Lines</h5>
+                                </div>
+                                <button type="button" class="btn btn-sm btn-primary" id="add-line-btn">
+                                    <i class="fa fa-plus me-1"></i> Add Line
+                                </button>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-hover mb-0 order-lines-table" id="order-lines-table">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th style="width: 40%;">Product</th>
+                                                <th style="width: 18%;">Unit Price</th>
+                                                <th style="width: 12%;">Qty</th>
+                                                <th style="width: 20%;">Subtotal</th>
+                                                <th style="width: 10%;"></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="order-lines-body">
+                                        </tbody>
+                                        <tfoot class="table-light">
+                                            <tr>
+                                                <td colspan="3" class="text-end fw-bold">Total:</td>
+                                                <td class="fw-bold text-primary fs-5" id="order-total">€0.00</td>
+                                                <td></td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-3 mt-4">
+                            <button type="submit" name="save_and_new" value="false" class="btn btn-primary btn-lg">
+                                <i class="fa fa-save me-2"></i>Save as Draft
+                            </button>
+                            <button type="submit" name="save_and_new" value="true" class="btn btn-outline-primary btn-lg">
+                                <i class="fa fa-save me-2"></i>Save &amp; New
+                            </button>
+                            <a href="/my/portal" class="btn btn-link text-muted ms-auto">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="order_history" name="Order History">
+        <t t-call="portal.portal_layout">
+            <div class="wholesale-portal">
+                <div class="container py-4">
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h1 class="fw-bold text-dark">Order History</h1>
+                            <p class="text-muted fs-5">View and manage all your orders</p>
+                        </div>
+                    </div>
+
+                    <t t-if="submitted">
+                        <div class="alert alert-success d-flex align-items-center mt-3">
+                            <i class="fa fa-check-circle me-2"></i>
+                            Selected orders submitted successfully!
+                        </div>
+                    </t>
+                    <t t-if="cancelled">
+                        <div class="alert alert-info d-flex align-items-center mt-3">
+                            <i class="fa fa-info-circle me-2"></i>
+                            Order cancelled successfully!
+                        </div>
+                    </t>
+
+                    <form action="/my/orders/submit" method="post" id="submit-orders-form">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                        <div class="card portal-card">
+                            <div class="card-header">
+                                <div class="d-flex align-items-center">
+                                    <i class="fa fa-filter me-2"></i>
+                                    <h5 class="mb-0">Filters</h5>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-3">
+                                        <input type="text" name="search" class="form-control" placeholder="Search orders..." t-att-value="search"/>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <select name="status_filter" class="form-select">
+                                            <option value="">All Statuses</option>
+                                            <t t-foreach="statuses" t-as="st">
+                                                <option t-att-value="st[0]" t-att-selected="st[0] == status_filter">
+                                                    <t t-esc="st[1]"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <input type="date" name="date_from" class="form-control" t-att-value="date_from"/>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <input type="date" name="date_to" class="form-control" t-att-value="date_to"/>
+                                    </div>
+                                    <div class="col-md-3 d-flex align-items-center gap-2">
+                                        <button type="submit" formaction="/my/orders" class="btn btn-primary">
+                                            <i class="fa fa-search me-1"></i>Filter
+                                        </button>
+                                        <a href="/my/orders" class="btn btn-outline-secondary">Clear</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card portal-card mt-4">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center">
+                                    <i class="fa fa-list me-2"></i>
+                                    <h5 class="mb-0">Orders</h5>
+                                    <span class="badge bg-secondary ms-2"><t t-esc="order_count"/></span>
+                                </div>
+                                <button type="submit" class="btn btn-success" id="submit-selected-btn" disabled="1">
+                                    <i class="fa fa-paper-plane me-2"></i>Submit Selected to Sent
+                                </button>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-hover mb-0">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th style="width: 40px;">
+                                                    <input type="checkbox" id="select-all" class="form-check-input"/>
+                                                </th>
+                                                <th>Order</th>
+                                                <th>Date</th>
+                                                <th>Location</th>
+                                                <th class="text-end">Total</th>
+                                                <th>Status</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="orders" t-as="order">
+                                                <tr class="order-row">
+                                                    <td>
+                                                        <t t-if="order.state == 'reseller_draft'">
+                                                            <input type="checkbox" name="order_ids" t-att-value="order.id" class="form-check-input order-checkbox"/>
+                                                        </t>
+                                                    </td>
+                                                    <td>
+                                                        <a t-att-href="'/my/orders/' + str(order.id)" class="order-number text-decoration-none">
+                                                            <t t-esc="order.name"/>
+                                                        </a>
+                                                        <t t-if="order.consumer_ref">
+                                                            <br/><small class="text-muted"><t t-esc="order.consumer_ref"/></small>
+                                                        </t>
+                                                    </td>
+                                                    <td><t t-esc="order.date_order.strftime('%Y-%m-%d')"/></td>
+                                                    <td><t t-esc="order.partner_shipping_id.name"/></td>
+                                                    <td class="text-end order-total">
+                                                        <t t-esc="order.amount_total" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                                                    </td>
+                                                    <td>
+                                                        <span t-att-class="'badge ' + ('bg-warning text-dark' if order.state == 'reseller_draft' else 'bg-success' if order.state in ('sent', 'sale') else 'bg-secondary' if order.state == 'done' else 'bg-danger' if order.state == 'cancel' else 'bg-secondary')">
+                                                            <t t-esc="dict(order._fields['state'].selection, {}).get(order.state, order.state)"/>
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        <a t-att-href="'/my/orders/' + str(order.id)" class="btn btn-sm btn-outline-primary">
+                                                            <i class="fa fa-eye"></i>
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                            <t t-if="not orders">
+                                                <tr>
+                                                    <td colspan="7">
+                                                        <div class="empty-state">
+                                                            <i class="fa fa-inbox d-block mb-3"></i>
+                                                            <p>No orders found.</p>
+                                                            <a href="/my/orders/create" class="btn btn-primary mt-2">
+                                                                <i class="fa fa-plus me-2"></i>Create Your First Order
+                                                            </a>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="order_detail" name="Order Detail">
+        <t t-call="portal.portal_layout">
+            <div class="wholesale-portal">
+                <div class="container py-4">
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <nav aria-label="breadcrumb" class="mb-2">
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item"><a href="/my/portal">Portal</a></li>
+                                    <li class="breadcrumb-item"><a href="/my/orders">Orders</a></li>
+                                    <li class="breadcrumb-item active"><t t-esc="order.name"/></li>
+                                </ol>
+                            </nav>
+                            <h1 class="fw-bold text-dark">Order <t t-esc="order.name"/></h1>
+                            <p class="text-muted fs-5">
+                                <t t-if="order.consumer_ref">
+                                    <span class="badge bg-secondary me-2"><t t-esc="order.consumer_ref"/></span>
+                                </t>
+                                <span class="text-muted">Created on <t t-esc="order.date_order.strftime('%Y-%m-%d')"/></span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-lg-8">
+                            <div class="card portal-card">
+                                <div class="card-header d-flex align-items-center">
+                                    <i class="fa fa-list me-2"></i>
+                                    <h5 class="mb-0">Order Lines</h5>
+                                </div>
+                                <div class="card-body p-0">
+                                    <div class="table-responsive">
+                                        <table class="table mb-0">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>Product</th>
+                                                    <th class="text-end">Unit Price</th>
+                                                    <th class="text-end">Qty</th>
+                                                    <th class="text-end">Subtotal</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-foreach="order.order_line" t-as="line">
+                                                    <tr>
+                                                        <td><t t-esc="line.name"/></td>
+                                                        <td class="text-end">
+                                                            <t t-esc="line.price_unit" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                                                        </td>
+                                                        <td class="text-end"><t t-esc="line.product_uom_qty"/></td>
+                                                        <td class="text-end fw-medium">
+                                                            <t t-esc="line.price_subtotal" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </tbody>
+                                            <tfoot class="table-light">
+                                                <tr>
+                                                    <td colspan="3" class="text-end fw-bold">Total:</td>
+                                                    <td class="text-end fw-bold text-primary fs-5">
+                                                        <t t-esc="order.amount_total" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                                                    </td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <div class="card portal-card">
+                                <div class="card-header d-flex align-items-center">
+                                    <i class="fa fa-info-circle me-2"></i>
+                                    <h5 class="mb-0">Order Info</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label class="text-muted small">Status</label>
+                                        <div>
+                                            <span t-att-class="'badge ' + ('bg-warning text-dark' if order.state == 'reseller_draft' else 'bg-success' if order.state in ('sent', 'sale') else 'bg-secondary' if order.state == 'done' else 'bg-danger' if order.state == 'cancel' else 'bg-secondary') + ' fs-6'">
+                                                <t t-esc="dict(order._fields['state'].selection, {}).get(order.state, order.state)"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="text-muted small">Location</label>
+                                        <div class="fw-medium"><t t-esc="order.partner_shipping_id.name"/></div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="text-muted small">Payment</label>
+                                        <div>
+                                            <t t-esc="order.amount_total" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card portal-card mt-3" t-if="order.state == 'reseller_draft'">
+                                <div class="card-body">
+                                    <a t-att-href="'/my/orders/' + str(order.id) + '/cancel'" class="btn btn-outline-danger w-100">
+                                        <i class="fa fa-times me-2"></i>Cancel Order
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <a href="/my/orders" class="btn btn-outline-secondary">
+                            <i class="fa fa-arrow-left me-2"></i>Back to Orders
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

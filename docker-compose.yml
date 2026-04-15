@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  odoo:
+    image: odoo:19
+    container_name: odoo19_test
+    ports:
+      - "8069:8069"
+    volumes:
+      - odoo_data:/var/lib/odoo
+      - ./wholesale_portal:/mnt/extra-addons/wholesale_portal
+    environment:
+      - HOST=db
+      - PORT=5432
+      - USER=odoo
+      - PASSWORD=odoo
+      - Odoo 19
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16
+    container_name: odoo19_db
+    environment:
+      - POSTGRES_DB=odoo
+      - POSTGRES_USER=odoo
+      - POSTGRES_PASSWORD=odoo
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  odoo_data:
+  db_data:

@@ -1,0 +1,274 @@
+.wholesale-portal {
+    --wp-primary: #2563eb;
+    --wp-primary-dark: #1d4ed8;
+    --wp-success: #10b981;
+    --wp-warning: #f59e0b;
+    --wp-danger: #ef4444;
+    --wp-bg: #f8fafc;
+    --wp-card: #ffffff;
+    --wp-text: #1e293b;
+    --wp-text-muted: #64748b;
+    --wp-border: #e2e8f0;
+    --wp-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    --wp-radius: 8px;
+}
+
+.wholesale-portal .portal-card {
+    background: var(--wp-card);
+    border: 1px solid var(--wp-border);
+    border-radius: var(--wp-radius);
+    box-shadow: var(--wp-shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.wholesale-portal .portal-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.wholesale-portal .portal-card .card-header {
+    background: linear-gradient(135deg, var(--wp-primary) 0%, var(--wp-primary-dark) 100%);
+    color: white;
+    border: none;
+    border-radius: var(--wp-radius) var(--wp-radius) 0 0;
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+}
+
+.wholesale-portal .portal-card .card-body {
+    padding: 1.25rem;
+}
+
+.wholesale-portal .btn-primary {
+    background: var(--wp-primary);
+    border-color: var(--wp-primary);
+    padding: 0.5rem 1.25rem;
+    border-radius: var(--wp-radius);
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.wholesale-portal .btn-primary:hover {
+    background: var(--wp-primary-dark);
+    border-color: var(--wp-primary-dark);
+    transform: translateY(-1px);
+}
+
+.wholesale-portal .btn-success {
+    background: var(--wp-success);
+    border-color: var(--wp-success);
+}
+
+.wholesale-portal .btn-success:hover {
+    background: #059669;
+    border-color: #059669;
+}
+
+.wholesale-portal .form-control, 
+.wholesale-portal .form-select {
+    border: 1px solid var(--wp-border);
+    border-radius: var(--wp-radius);
+    padding: 0.625rem 0.875rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.wholesale-portal .form-control:focus, 
+.wholesale-portal .form-select:focus {
+    border-color: var(--wp-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.wholesale-portal .table thead th {
+    background: var(--wp-bg);
+    color: var(--wp-text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--wp-border);
+    padding: 0.75rem;
+}
+
+.wholesale-portal .table tbody td {
+    padding: 0.875rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--wp-border);
+}
+
+.wholesale-portal .table tbody tr:hover {
+    background: var(--wp-bg);
+}
+
+.wholesale-portal .badge {
+    padding: 0.35rem 0.65rem;
+    font-weight: 500;
+    border-radius: 4px;
+}
+
+.wholesale-portal .badge-warning {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.wholesale-portal .badge-success {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.wholesale-portal .badge-danger {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.wholesale-portal .list-group-item {
+    border: none;
+    border-bottom: 1px solid var(--wp-border);
+    padding: 0.875rem 1rem;
+    transition: background 0.2s;
+}
+
+.wholesale-portal .list-group-item:hover {
+    background: var(--wp-bg);
+}
+
+.wholesale-portal .alert {
+    border: none;
+    border-radius: var(--wp-radius);
+    padding: 0.875rem 1rem;
+}
+
+.wholesale-portal .alert-success {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.wholesale-portal .alert-warning {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.wholesale-portal .order-lines-table {
+    background: var(--wp-card);
+}
+
+.wholesale-portal .order-lines-table thead th {
+    background: var(--wp-text);
+    color: white;
+}
+
+.wholesale-portal .order-lines-table tfoot td {
+    background: var(--wp-bg);
+    font-size: 1.1rem;
+}
+
+.wholesale-portal .product-search {
+    width: 100%;
+}
+
+.wholesale-portal .price-input,
+.wholesale-portal .quantity-input {
+    text-align: right;
+}
+
+.wholesale-portal .line-subtotal {
+    font-weight: 600;
+    color: var(--wp-primary);
+}
+
+.wholesale-portal .quick-action-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--wp-primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.wholesale-portal .location-select-card {
+    border-left: 4px solid var(--wp-primary);
+}
+
+.wholesale-portal .quick-actions-card {
+    border-left: 4px solid var(--wp-success);
+}
+
+.wholesale-portal .order-checkbox {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.wholesale-portal .search-bar {
+    background: var(--wp-bg);
+    border-radius: var(--wp-radius);
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.wholesale-portal .filter-chips {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.wholesale-portal .filter-chip {
+    background: white;
+    border: 1px solid var(--wp-border);
+    border-radius: 20px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.wholesale-portal .filter-chip:hover,
+.wholesale-portal .filter-chip.active {
+    background: var(--wp-primary);
+    color: white;
+    border-color: var(--wp-primary);
+}
+
+.wholesale-portal .order-row {
+    display: flex;
+    align-items: center;
+    transition: background 0.2s;
+}
+
+.wholesale-portal .order-row:hover {
+    background: var(--wp-bg);
+}
+
+.wholesale-portal .order-number {
+    font-weight: 600;
+    color: var(--wp-primary);
+}
+
+.wholesale-portal .order-total {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.wholesale-portal .empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: var(--wp-text-muted);
+}
+
+.wholesale-portal .empty-state i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+@media (max-width: 768px) {
+    .wholesale-portal .table {
+        font-size: 0.875rem;
+    }
+    
+    .wholesale-portal .portal-card {
+        margin-bottom: 1rem;
+    }
+}
