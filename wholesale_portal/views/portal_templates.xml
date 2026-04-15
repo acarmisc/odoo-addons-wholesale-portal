@@ -1,5 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+
+    <template id="wholesale_portal_my_home" name="Wholesale Portal My Home" inherit_id="portal.portal_my_home">
+        <xpath expr="//div[@id='portal_common_category']" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/wholesale_portal/static/src/img/portal-wholesale.svg'"/>
+                <t t-set="title">Wholesale Orders</t>
+                <t t-set="url" t-value="'/my/portal'"/>
+                <t t-set="text">Create and manage wholesale orders</t>
+                <t t-set="config_card" t-value="True"/>
+            </t>
+        </xpath>
+    </template>
+
     <template id="portal_home" name="Wholesale Portal Home">
         <t t-call="portal.portal_layout">
             <div class="wholesale-portal">
@@ -99,6 +112,7 @@
 
     <template id="create_order" name="Create Sale Order">
         <t t-call="portal.portal_layout">
+            <script type="text/javascript" src="/wholesale_portal/static/src/js/portal.js"></script>
             <div class="wholesale-portal">
                 <div class="container py-4">
                     <div class="row mb-4">
@@ -201,6 +215,7 @@
 
     <template id="order_history" name="Order History">
         <t t-call="portal.portal_layout">
+            <script type="text/javascript" src="/wholesale_portal/static/src/js/portal.js"></script>
             <div class="wholesale-portal">
                 <div class="container py-4">
                     <div class="row mb-4">

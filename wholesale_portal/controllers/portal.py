@@ -146,6 +146,47 @@ class WholesalePortal(Controller):
             },
         )
 
+    @http.route("/my/orders/create_json", type="json", auth="user")
+    def create_order_json(self, consumer_ref="", location_id=0, order_lines=None):
+        partner = request.env.user.partner_id
+        location_id = int(location_id or 0)
+
+        if not location_id:
+            raise UserError(_("Please select a location."))
+
+        if not order_lines:
+            raise UserError(_("Please add at least one product."))
+
+        sale_order = request.env["sale.order"].sudo().create(
+            {
+                "partner_id": partner.id,
+                "partner_invoice_id": partner.id,
+                "partner_shipping_id": location_id,
+                "consumer_ref": consumer_ref or False,
+                "is_portal_order": True,
+                "state": "reseller_draft",
+            }
+        )
+
+        for line_data in order_lines:
+            product_id = int(line_data.get("product_id") or 0)
+            if not product_id:
+                continue
+            product = request.env["product.product"].sudo().browse(product_id)
+            if not product.exists():
+                continue
+            request.env["sale.order.line"].sudo().create(
+                {
+                    "order_id": sale_order.id,
+                    "product_id": product.id,
+                    "product_uom_qty": float(line_data.get("quantity", 1)),
+                    "price_unit": float(line_data.get("price", product.list_price)),
+                    "name": product.name,
+                }
+            )
+
+        return {"order_id": sale_order.id}
+
     @http.route(
         "/my/orders/save", type="http", auth="user", website=True, methods=["POST"]
     )
@@ -173,7 +214,7 @@ class WholesalePortal(Controller):
         if not lines_data:
             raise UserError(_("Please add at least one product."))
 
-        sale_order = request.env["sale.order"].create(
+        sale_order = request.env["sale.order"].sudo().create(
             {
                 "partner_id": partner.id,
                 "partner_invoice_id": partner.id,
@@ -185,11 +226,11 @@ class WholesalePortal(Controller):
         )
 
         for line_data in lines_data:
-            product = request.env["product.product"].browse(
+            product = request.env["product.product"].sudo().browse(
                 int(line_data.get("product_id"))
             )
             if product:
-                request.env["sale.order.line"].create(
+                request.env["sale.order.line"].sudo().create(
                     {
                         "order_id": sale_order.id,
                         "product_id": product.id,
@@ -268,33 +309,38 @@ class WholesalePortal(Controller):
 
     @http.route("/my/products/search", type="json", auth="user")
     def search_products(self, query="", limit=20):
+        try:
+            limit = int(limit)
+        except (ValueError, TypeError):
+            limit = 20
+
         domain = [
             ("sale_ok", "=", True),
-            ("type", "in", ["product", "consu"]),
+            ("type", "!=", "service"),
         ]
 
         if query:
             domain = AND(
                 [
                     domain,
-                    [
-                        OR(
-                            [
-                                ("name", "ilike", query),
-                                ("default_code", "ilike", query),
-                            ]
-                        )
-                    ],
+                    OR(
+                        [
+                            [("name", "ilike", query)],
+                            [("default_code", "ilike", query)],
+                            [("barcode", "=", query)],
+                        ]
+                    ),
                 ]
             )
 
-        products = request.env["product.product"].search(domain, limit=limit)
+        products = request.env["product.product"].sudo().search(domain, limit=limit)
 
         return [
             {
                 "id": p.id,
                 "name": p.name,
                 "default_code": p.default_code,
+                "barcode": p.barcode,
                 "list_price": p.list_price,
                 "uom_name": p.uom_id.name,
             }

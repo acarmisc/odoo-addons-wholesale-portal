@@ -5,7 +5,8 @@
         <field name="model">sale.order</field>
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
-            <field name="consumer_ref" position="after">
+            <field name="client_order_ref" position="after">
+                <field name="consumer_ref"/>
                 <field name="is_portal_order"/>
             </field>
             <field name="state" position="replace">
@@ -30,12 +31,14 @@
         <field name="model">res.partner</field>
         <field name="inherit_id" ref="base.view_partner_form"/>
         <field name="arch" type="xml">
-            <field name="type" position="after">
-                <group string="Location Settings" attrs="{'invisible': [('type', '!=', 'delivery')]}">
-                    <field name="is_location"/>
-                    <field name="location_code"/>
-                </group>
-            </field>
+            <xpath expr="//page[@name='internal_notes']" position="after">
+                <page name="location_settings" string="Location Settings" invisible="type != 'delivery'">
+                    <group>
+                        <field name="is_location"/>
+                        <field name="location_code"/>
+                    </group>
+                </page>
+            </xpath>
         </field>
     </record>
 </odoo>

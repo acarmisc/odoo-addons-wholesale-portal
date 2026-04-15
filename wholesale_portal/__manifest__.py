@@ -30,7 +30,6 @@
     "assets": {
         "web.assets_frontend": [
             "wholesale_portal/static/src/css/portal.css",
-            "wholesale_portal/static/src/js/portal.js",
         ],
     },
     "installable": True,
