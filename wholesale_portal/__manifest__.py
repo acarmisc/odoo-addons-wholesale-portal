@@ -24,6 +24,8 @@
     ],
     "data": [
         "security/ir.model.access.csv",
+        "data/demo_locations.xml",
+        "data/demo_users.xml",
         "views/portal_templates.xml",
         "views/sale_order_views.xml",
     ],

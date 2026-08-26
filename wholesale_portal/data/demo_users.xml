@@ -1,0 +1,114 @@
+<odoo>
+    <data noupdate="1">
+
+        <!-- 15 Portal Partner Contacts under ACME Stores Inc -->
+
+        <record id="user_milan_1" model="res.partner">
+            <field name="name">Marco Rossi</field>
+            <field name="parent_id" ref="base.main_partner"/>
+            <field name="type">contact</field>
+            <field name="email">marco.rossi@acmestores.com</field>
+        </record>
+        <record id="user_milan_2" model="res.partner">
+            <field name="name">Giulia Bianchi</field>
+            <field name="parent_id" ref="base.main_partner"/>
+            <field name="type">contact</field>
+            <field name="email">giulia.bianchi@acmestores.com</field>
+        </record>
+
+        <record id="user_paris_1" model="res.partner">
+            <field name="name">Pierre Dupont</field>
+            <field name="parent_id" ref="base.main_partner"/>
+            <field name="type">contact</field>
+            <field name="email">pierre.dupont@acmestores.com</field>
+        </record>
+        <record id="user_paris_2" model="res.partner">
+            <field name="name">Marie Laurent</field>
+            <field name="parent_id" ref="base.main_partner"/>
+            <field name="type">contact</field>
+            <field name="email">marie.laurent@acmestores.com</field>
+        </record>
+
+        <record id="user_london_1" model="res.partner">
+            <field name="name">James Smith</field>
+            <field name="parent_id" ref="base.main_partner"/>
+            <field name="type">contact</field>
+            <field name="email">james.smith@acmestores.com</field>
+        </record>
+        <record id="user_london_2" model="res.partner">
+            <field name="name">Emma Wilson</field>
+            <field name="parent_id" ref="base.main_partner"/>
+            <field name="type">contact</field>
+            <field name="email">emma.wilson@acmestores.com</field>
+        </record>
+
+        <record id="user_berlin_1" model="res.partner">
+            <field name="name">Hans Müller</field>
+            <field name="parent_id" ref="base.main_partner"/>
+            <field name="type">contact</field>
+            <field name="email">hans.muller@acmestores.com</field>
+        </record>
+
+        <record id="user_madrid_1" model="res.partner">
+            <field name="name">Carlos García</field>
+            <field name="parent_id" ref="base.main_partner"/>
+            <field name="type">contact</field>
+            <field name="email">carlos.garcia@acmestores.com</field>
+        </record>
+        <record id="user_madrid_2" model="res.partner">
+            <field name="name">Ana López</field>
+            <field name="parent_id" ref="base.main_partner"/>
+            <field name="type">contact</field>
+            <field name="email">ana.lopez@acmestores.com</field>
+        </record>
+
+        <record id="user_amsterdam_1" model="res.partner">
+            <field name="name">Jan de Vries</field>
+            <field name="parent_id" ref="base.main_partner"/>
+            <field name="type">contact</field>
+            <field name="email">jan.devries@acmestores.com</field>
+        </record>
+
+        <record id="user_newyork_1" model="res.partner">
+            <field name="name">Michael Johnson</field>
+            <field name="parent_id" ref="base.main_partner"/>
+            <field name="type">contact</field>
+            <field name="email">michael.johnson@acmestores.com</field>
+        </record>
+        <record id="user_newyork_2" model="res.partner">
+            <field name="name">Sarah Williams</field>
+            <field name="parent_id" ref="base.main_partner"/>
+            <field name="type">contact</field>
+            <field name="email">sarah.williams@acmestores.com</field>
+        </record>
+
+        <record id="user_tokyo_1" model="res.partner">
+            <field name="name">Yuki Tanaka</field>
+            <field name="parent_id" ref="base.main_partner"/>
+            <field name="type">contact</field>
+            <field name="email">yuki.tanaka@acmestores.com</field>
+        </record>
+
+        <record id="user_sydney_1" model="res.partner">
+            <field name="name">Liam Brown</field>
+            <field name="parent_id" ref="base.main_partner"/>
+            <field name="type">contact</field>
+            <field name="email">liam.brown@acmestores.com</field>
+        </record>
+
+        <record id="user_dubai_1" model="res.partner">
+            <field name="name">Ahmed Al Rashid</field>
+            <field name="parent_id" ref="base.main_partner"/>
+            <field name="type">contact</field>
+            <field name="email">ahmed.rashid@acmestores.com</field>
+        </record>
+
+        <record id="user_saopaulo_1" model="res.partner">
+            <field name="name">Lucas Silva</field>
+            <field name="parent_id" ref="base.main_partner"/>
+            <field name="type">contact</field>
+            <field name="email">lucas.silva@acmestores.com</field>
+        </record>
+
+    </data>
+</odoo>
