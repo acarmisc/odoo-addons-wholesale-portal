@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: odoo-wholesale-demo
+  labels:
+    app.kubernetes.io/name: odoo-wholesale-demo
+    app.kubernetes.io/part-of: wholesale-demo

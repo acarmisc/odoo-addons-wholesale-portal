@@ -1,0 +1,31 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: clone-wholesale-bundle
+  namespace: odoo-wholesale-demo
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsUser: 0
+        runAsGroup: 0
+      containers:
+        - name: git-clone
+          image: alpine/git:latest
+          command:
+            - sh
+            - -c
+            - |
+              cd /mnt/addons
+              rm -rf wholesale-bundle 2>/dev/null || true
+              git clone --depth 1 --branch master https://github.com/acarmisc/Odoo-wholesale-bundle.git wholesale-bundle
+              echo "Clone completed successfully"
+              ls -la wholesale-bundle/addons/
+          volumeMounts:
+            - name: addons
+              mountPath: /mnt/addons
+      volumes:
+        - name: addons
+          persistentVolumeClaim:
+            claimName: wholesale-demo-addons

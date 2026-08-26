@@ -1,0 +1,28 @@
+apiVersion: odoo.operator.io/v1
+kind: OdooInstance
+metadata:
+  name: wholesale
+  namespace: odoo-wholesale
+spec:
+  image: odoo:19.0
+  replicas: 1
+  version: "19.0"
+  edition: community
+  addonsVolume:
+    size: 3Gi
+    storageClass: standard
+  postgres:
+    host: 10.1.128.19
+    port: 5432
+    database: odoo_wholesale
+    user: odoo_wholesale
+    passwordSecret: odoo-db-secret
+  config:
+    limit_time_real: "120"
+  resources:
+    requests:
+      cpu: 250m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 768Mi

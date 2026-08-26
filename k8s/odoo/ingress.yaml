@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: wholesale-demo-ingress
+  namespace: odoo-wholesale-demo
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: wholesale-demo.ces.abssrv.it
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: wholesale-demo
+                port:
+                  number: 8069
+  tls:
+    - hosts:
+        - wholesale-demo.ces.abssrv.it
+      secretName: wholesale-demo-tls

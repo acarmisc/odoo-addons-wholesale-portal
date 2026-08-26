@@ -1,0 +1,12 @@
+apiVersion: odoo.operator.io/v1
+kind: OdooAddon
+metadata:
+  name: wholesale-bundle
+  namespace: odoo-wholesale-demo
+spec:
+  gitUrl: https://github.com/acarmisc/Odoo-wholesale-bundle.git
+  gitRef: master
+  addonPath: addons
+  singleAddon: false
+  instanceRef:
+    name: wholesale-demo

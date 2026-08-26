@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: odoo
+  namespace: odoo-wholesale
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: odoo
+  template:
+    metadata:
+      labels:
+        app: odoo
+    spec:
+      containers:
+        - name: odoo
+          image: odoo:19.0
+          ports:
+            - containerPort: 8069
+          env:
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: odoo-db
+                  key: password
+            - name: PGSSLMODE
+              value: "require"
+          volumeMounts:
+            - name: odoo-conf
+              mountPath: /etc/odoo/odoo.conf
+              subPath: odoo.conf
+            - name: odoo-addons
+              mountPath: /mnt/odoo/addons
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              cpu: 1
+              memory: 2Gi
+      volumes:
+        - name: odoo-conf
+          configMap:
+            name: odoo-conf
+        - name: odoo-addons
+          persistentVolumeClaim:
+            claimName: odoo-addons
